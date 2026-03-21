@@ -13,11 +13,6 @@ export const extractAudioFromVideo = async ({
   onProgress
 }: ExtractAudioOptions): Promise<string> => {
   return new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => {
-      command.kill();
-      reject(new Error('Audio extraction timeout'));
-    }, 10 * 60 * 1000); // 10 minutes
-
     const command = ffmpeg(inputPath)
       .output(outputPath)
       .audioCodec('libmp3lame')
@@ -34,12 +29,10 @@ export const extractAudioFromVideo = async ({
     }
 
     command.on('end', () => {
-      clearTimeout(timeout);
       resolve(outputPath);
     });
 
     command.on('error', (err, stdout, stderr) => {
-      clearTimeout(timeout);
       reject(new Error(`FFmpeg extraction failed: ${err.message}`));
     });
 
