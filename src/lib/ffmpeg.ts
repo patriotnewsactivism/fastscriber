@@ -64,5 +64,5 @@ export const extractAudio = async (
   ffmpegInstance.off('progress', progressCallback);
   
   // Return as a Blob
-  return new Blob([(data as Uint8Array).buffer], { type: 'audio/mpeg' });
+  return new Blob([data as Uint8Array], { type: 'audio/mpeg' });
 };
