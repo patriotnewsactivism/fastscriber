@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find src:*)",
+      "Bash(find . -name *.test.* -o -name *.spec.* -o -name __tests__ -o -name *.test.tsx -o -name *.test.ts)",
+      "Bash(npm run:*)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"import\\(''''./src/App.tsx''''\\).catch\\(e => console.error\\(''''Import error:'''', e\\)\\)\")",
+      "Bash(timeout 5 npx tsx --check server.ts)",
+      "Bash(grep -h \"^import\" src/**/*.tsx src/**/*.ts)"
+    ]
+  }
+}
